@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SAS SEMESTER 1 SDN SP 3 PRODE — TP 2026/2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- TOP NAVBAR -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" onclick="goHome()" role="button" tabindex="0">
+        <div class="school-logo" aria-label="Logo SDN SP 3 Prode">
+          <svg viewBox="0 0 64 64" width="44" height="44">
+            <path d="M32 4 L56 14 V32 C56 47 45 56 32 60 C19 56 8 47 8 32 V14 Z" fill="#0ea5e9" stroke="#ffffff" stroke-width="3"/>
+            <path d="M18 38 Q32 32 46 38 V44 Q32 38 18 44 Z" fill="#ffffff"/>
+            <path d="M32 16 L35 23 L42 23 L36 27 L38 34 L32 30 L26 34 L28 27 L22 23 L29 23 Z" fill="#facc15"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">SAS SEMESTER 1 SDN SP 3 PRODE</h1>
+          <p class="brand-sub">Kelas IV (Fase B) • Tahun Pelajaran 2026/2027 • Kec. Plampang, Kab. Sumbawa</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline-light btn-sm" onclick="openProgressModal()">📊 Progres Belajar</button>
+        <button class="btn btn-light btn-sm" onclick="goHome()">🏠 Beranda</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BANNER HARI GURU NASIONAL -->
+  <div class="teacher-banner">
+    <div class="container teacher-banner-inner">
+      <span class="banner-badge">🎉 Peringatan Spesial</span>
+      <strong>“Selamat Hari Guru Nasional 2026 – Terima kasih Guru Hebat!”</strong>
+      <span class="banner-creators">Wali Kelas IV: <b>Andy Kurniawan, S.Pd.SD</b> &amp; <b>Defi Arianti, S.Pd</b></span>
+    </div>
+  </div>
+
+  <main class="container main-content">
+    <!-- VIEW 1: BERANDA / PILIH MATA PELAJARAN -->
+    <section id="view-home" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="pill-tag">Kurikulum Merdeka • Fase B Kelas IV SD</span>
+          <h2>Portal Belajar Mandiri &amp; Latihan SAS Semester 1</h2>
+          <p>
+            Selamat datang siswa-siswi hebat Kelas IV <strong>SD Negeri SP 3 Prode</strong>! 
+            Pelajari ringkasan materi berdasarkan kisi-kisi resmi, kerjakan latihan soal lengkap dengan ilustrasi otomatis, 
+            dan periksa pembahasan setiap soal.
+          </p>
+          <div class="creator-box">
+            <div>
+              <small>Disusun oleh Wali Kelas IV SDN SP 3 Prode:</small>
+              <p><strong>Andy Kurniawan, S.Pd.SD</strong> dan <strong>Defi Arianti, S.Pd</strong></p>
+            </div>
+            <div class="student-name-box">
+              <label for="student-name-input">Nama Siswa:</label>
+              <input type="text" id="student-name-input" placeholder="Ketik namamu di sini..." oninput="saveStudentName(this.value)" />
+            </div>
+          </div>
+        </div>
+        <div class="hero-stats" id="home-summary-stats">
+          <div class="stat-box">
+            <span class="stat-num">7</span>
+            <span class="stat-label">Mata Pelajaran</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="total-bank-count">110</span>
+            <span class="stat-label">Total Butir Soal</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-num" id="completed-sessions-count">0</span>
+            <span class="stat-label">Sesi Selesai</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>Pilih Mata Pelajaran</h3>
+        <p>Klik salah satu mata pelajaran untuk membaca ringkasan materi atau memulai latihan SAS.</p>
+      </div>
+
+      <div class="subject-grid" id="subject-grid"></div>
+    </section>
+
+    <!-- VIEW 2: DETAIL MAPEL (RINGKASAN MATERI + PENGATURAN UJIAN) -->
+    <section id="view-subject" class="view">
+      <div class="breadcrumb">
+        <button class="btn-link" onclick="goHome()">← Kembali ke Daftar Mata Pelajaran</button>
+      </div>
+
+      <div class="subject-header-card" id="subject-detail-header"></div>
+
+      <div class="two-col-layout">
+        <!-- Kolom Kiri: Materi Ringkas -->
+        <div class="card material-card">
+          <div class="card-header-flex">
+            <h3>📘 Materi Ringkas &amp; Kisi-Kisi SAS</h3>
+            <span class="badge-green">Belajar Mandiri</span>
+          </div>
+          <div id="subject-material-content" class="material-body"></div>
+        </div>
+
+        <!-- Kolom Kanan: Mulai Ujian -->
+        <div class="card exam-setup-card">
+          <h3>📝 Mulai Latihan / Evaluasi SAS</h3>
+          <p class="muted">Soal dan urutan pilihan jawaban diacak otomatis setiap sesi.</p>
+
+          <div class="form-group">
+            <label for="question-count-select">Pilih Jumlah Soal:</label>
+            <select id="question-count-select" class="form-control"></select>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-inline">
+              <input type="checkbox" id="shuffle-questions-chk" checked />
+              <span>Acak urutan soal &amp; opsi jawaban</span>
+            </label>
+          </div>
+
+          <div class="info-box-blue" id="subject-meta-info"></div>
+
+          <button class="btn btn-primary btn-block btn-lg" onclick="startQuiz()">
+            🚀 Mulai Mengerjakan Soal
+          </button>
+
+          <div id="wrong-retry-banner" class="wrong-retry-box hidden">
+            <p>Kamu memiliki <strong id="saved-wrong-count">0</strong> soal yang salah pada sesi sebelumnya.</p>
+            <button class="btn btn-warning btn-block" onclick="retrySavedWrongQuestions()">
+              🔁 Ulangi Soal yang Salah
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: HALAMAN UJIAN INTERAKTIF -->
+    <section id="view-quiz" class="view">
+      <div class="quiz-topbar card">
+        <div class="quiz-meta">
+          <span class="badge-blue" id="quiz-subject-badge">Mata Pelajaran</span>
+          <span class="badge-solo" id="quiz-solo-badge">SOLO: Unistructural</span>
+          <span class="badge-type" id="quiz-type-badge">Pilihan Ganda</span>
+        </div>
+        <div class="quiz-progress-wrap">
+          <span id="quiz-counter-text">Soal 1 dari 15</span>
+          <div class="progress-bar">
+            <div class="progress-fill" id="quiz-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button class="btn btn-outline-danger btn-sm" onclick="confirmQuitQuiz()">✖ Keluar</button>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Area Soal -->
+        <div class="card question-card">
+          <div id="question-passage-area" class="passage-box hidden"></div>
+          <div id="question-visual-area" class="visual-box hidden"></div>
+          <div id="question-prompt-area" class="question-prompt"></div>
+          <div id="question-input-area" class="answer-area"></div>
+
+          <div class="quiz-nav-footer">
+            <button class="btn btn-secondary" id="btn-prev-q" onclick="prevQuestion()">← Sebelumnya</button>
+            <button class="btn btn-primary" id="btn-next-q" onclick="nextQuestion()">Selanjutnya →</button>
+            <button class="btn btn-success hidden" id="btn-submit-quiz" onclick="submitQuiz()">✅ Selesai &amp; Koreksi Nilai</button>
+          </div>
+        </div>
+
+        <!-- Navigasi Nomor Soal -->
+        <aside class="card nav-sidebar">
+          <h4>Navigasi Nomor Soal</h4>
+          <p class="muted small">Hijau = Sudah dijawab</p>
+          <div class="number-grid" id="question-number-grid"></div>
+          <button class="btn btn-success btn-block mt-16" onclick="submitQuiz()">✅ Kumpulkan Jawaban</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 4: HASIL & PEMBAHASAN LENGKAP -->
+    <section id="view-result" class="view">
+      <div class="card result-hero">
+        <div class="score-circle" id="result-score-circle">
+          <span id="result-score-value">0</span>
+          <small>Nilai Akhir</small>
+        </div>
+        <div class="result-summary">
+          <span class="pill-tag" id="result-subject-label">Hasil Evaluasi</span>
+          <h2 id="result-predicate-title">Hebat! Terus Tingkatkan Belajarmu!</h2>
+          <p id="result-detail-text">Skor perolehan dan rincian pengerjaan tersimpan otomatis di perangkat ini.</p>
+          <div class="result-actions">
+            <button class="btn btn-warning hidden" id="btn-retry-wrong" onclick="retryCurrentWrongQuestions()">
+              🔁 Ulangi Soal yang Salah (<span id="current-wrong-count">0</span>)
+            </button>
+            <button class="btn btn-primary" onclick="restartSameSubject()">🔄 Kerjakan Ulang Mapel Ini</button>
+            <button class="btn btn-secondary" onclick="goHome()">🏠 Pilih Mapel Lain</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>📖 Kunci Jawaban &amp; Pembahasan Lengkap</h3>
+        <p>Pelajari setiap langkah penyelesaian dan rubrik penilaian di bawah ini.</p>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </main>
+
+  <!-- MODAL PROGRES BELAJAR -->
+  <div id="progress-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" onclick="closeProgressModal()"></div>
+    <div class="modal-dialog card">
+      <div class="card-header-flex">
+        <h3>📊 Riwayat &amp; Progres Belajar Siswa</h3>
+        <button class="btn btn-sm btn-secondary" onclick="closeProgressModal()">Tutup</button>
+      </div>
+      <div id="progress-modal-body" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-danger btn-sm" onclick="clearAllProgress()">🗑️ Hapus Semua Riwayat</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>SAS SEMESTER 1 SDN SP 3 PRODE</strong> • Kelas IV (Fase B) • Tahun Pelajaran 2026/2027</p>
+      <p>Dikembangkan oleh Wali Kelas IV: <strong>Andy Kurniawan, S.Pd.SD</strong> dan <strong>Defi Arianti, S.Pd</strong> — SDN SP 3 Prode, Kec. Plampang, Kab. Sumbawa</p>
+      <p class="footer-tribute">“Selamat Hari Guru Nasional 2026 – Terima kasih Guru Hebat!”</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
